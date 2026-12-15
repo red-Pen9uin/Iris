@@ -338,6 +338,9 @@ body {
 		--graph-tag-color-lt: var(--color-blue-tint);
 		--graph-attachment-color-lt: var(--color-yellow-tint);
 		--graph-unresolved-color-lt: var(--color-red-tint);
+		--graph-highlight-color-lt: var(--interactive-accent-tint);
+		--graph-highlight-line-color-lt: var(--interactive-accent-tint);
+		--graph-highlight-line-opacity-lt: 0.6;
 
 		--h1-text-color-lt: var(--text-normal);
 		--h2-text-color-lt: var(--text-normal);
@@ -568,6 +571,9 @@ body {
 		--graph-tag-color-dt: var(--color-blue-text);
 		--graph-attachment-color-dt: var(--color-yellow-text);
 		--graph-unresolved-color-dt: var(--color-red-text);
+		--graph-highlight-color-dt: var(--interactive-accent-text);
+		--graph-highlight-line-color-dt: var(--interactive-accent-text);
+		--graph-highlight-line-opacity-dt: 0.6;
 
 		--h1-text-color-dt: var(--text-normal);
 		--h2-text-color-dt: var(--text-normal);
