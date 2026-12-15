@@ -6448,6 +6448,10 @@ div.workspace-leaf-content[data-type=style-settings] .view-content .style-settin
   color: var(--color-yellow-tint);
 }
 
+.setting-item.style-manager-item-row {
+  padding: var(--sm-style-settings-margin);
+}
+
 .kanban-plugin {
   background-color: unset;
 }
