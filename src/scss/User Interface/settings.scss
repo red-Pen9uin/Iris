@@ -1,5 +1,7 @@
 // [UI] Settings
 .modal.mod-settings .vertical-tab-header {
+	// The Settings pop-out window (Obsidian 1.13+) has no positioned .modal to anchor the version label.
+	position: relative;
 	flex: none;
 	width: 215px;
 	min-width: unset;
@@ -392,6 +394,14 @@ img.community-theme-lightbox {
 		&::after {
 			height: calc(var(--toggle-thumb-height) - var(--size-4-1));
 			width: calc(var(--toggle-thumb-width) - var(--size-4-1));
+		}
+	}
+
+	// Obsidian 1.15 sizes toggles in list groups with the small variables, at a higher specificity than above.
+	body:not(.is-mobile) .setting-group.mod-list & {
+		&::after {
+			height: calc(var(--toggle-s-thumb-height) - var(--size-4-1));
+			width: calc(var(--toggle-s-thumb-width) - var(--size-4-1));
 		}
 	}
 
