@@ -7,7 +7,7 @@
     "red-Pen9uin"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/red-Pen9uin/Prism-Theme",
+  "homepage": "https://github.com/red-Pen9uin/Iris",
   "scripts": {
     "devTheme:windows": "sass --watch --no-charset --no-source-map --color \"src/scss/index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/themes/PrismDev.css\"",
     "devSnipMHS:windows": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Mark Highlight System/MHS_index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Mark Highlight System.css\"",

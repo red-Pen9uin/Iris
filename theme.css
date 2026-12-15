@@ -2,7 +2,7 @@
     Iris Theme for Obsidian.md (Version: 0.9.0)
     > A fork of Prism 3.8.0 by Damian Korcz, maintained for recent Obsidian versions.
 
-    Source: https://github.com/red-Pen9uin/Prism-Theme
+    Source: https://github.com/red-Pen9uin/Iris
 
     Original theme (Prism): https://github.com/damiankorcz/Obsidian-Prism
     Documentation: https://github.com/damiankorcz/Prism-Theme/wiki
@@ -11879,7 +11879,7 @@ settings:
         id: theme-info-buttons
         type: info-text
         markdown: true
-        description: '<div class="styleSettingsButton prism-wiki"><a href="https://github.com/damiankorcz/Prism-Theme/wiki"><span class="styleSettingsButtonEmoji">🏛️</span>Prism Wiki</a></div><div class="styleSettingsButton prism-releases"><a href="https://github.com/red-Pen9uin/Prism-Theme"><span class="styleSettingsButtonEmoji">📦</span>Iris on GitHub</a></div>'
+        description: '<div class="styleSettingsButton prism-wiki"><a href="https://github.com/damiankorcz/Prism-Theme/wiki"><span class="styleSettingsButtonEmoji">🏛️</span>Prism Wiki</a></div><div class="styleSettingsButton prism-releases"><a href="https://github.com/red-Pen9uin/Iris"><span class="styleSettingsButtonEmoji">📦</span>Iris on GitHub</a></div>'
     -
         id: support
         title: Support the Original Author
