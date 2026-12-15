@@ -614,7 +614,6 @@ body {
   --metadata-input-background-active: var(--background-secondary);
   --background-modifier-border-focus: var(--interactive-accent-tint);
   --setting-items-radius: unset;
-  --setting-items-padding: var(--size-4-2);
   --tab-radius-active: var(--radius-m);
   --status-bar-background-color-lt: #ebecef;
   --status-bar-background-color-dt: #2b2b2b;
@@ -2133,8 +2132,7 @@ body.is-mobile .pull-down-action {
   margin-top: var(--size-4-2);
 }
 
-.setting-group .setting-item {
-  border-top: unset;
+.setting-group .setting-item-heading {
   padding: var(--size-4-3) 0;
 }
 
@@ -2292,10 +2290,10 @@ body:not(.is-phone) .community-modal-controls .setting-item:first-child {
   background-color: var(--background-secondary);
 }
 
-.setting-item {
+.setting-item-heading {
   padding: var(--size-4-2) 0;
-  border-top: unset;
 }
+
 .setting-item.setting-item-heading {
   margin-bottom: var(--size-4-1);
   border-bottom: 1px solid var(--window-border-color);
@@ -6446,10 +6444,6 @@ div.workspace-leaf-content[data-type=style-settings] .view-content .style-settin
 }
 .styleSettingsButton.prism-coffee a:hover {
   color: var(--color-yellow-tint);
-}
-
-.setting-item.style-manager-item-row {
-  padding: var(--sm-style-settings-margin);
 }
 
 .kanban-plugin {
