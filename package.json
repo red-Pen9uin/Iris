@@ -1,10 +1,13 @@
 {
-  "name": "obsidian-prism",
-  "version": "3.8.0",
-  "description": "A Highly-Customisable & Elegant Light/Dark Theme for Obsidian.md",
+  "name": "obsidian-iris",
+  "version": "0.9.0",
+  "description": "A Light/Dark Theme for Obsidian.md, forked from Prism 3.8.0 by Damian Korcz",
   "author": "Damian Korcz",
+  "contributors": [
+    "red-Pen9uin"
+  ],
   "license": "MIT",
-  "homepage": "https://github.com/damiankorcz/Obsidian-Prism",
+  "homepage": "https://github.com/red-Pen9uin/Prism-Theme",
   "scripts": {
     "devTheme:windows": "sass --watch --no-charset --no-source-map --color \"src/scss/index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/themes/PrismDev.css\"",
     "devSnipMHS:windows": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Mark Highlight System/MHS_index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Mark Highlight System.css\"",

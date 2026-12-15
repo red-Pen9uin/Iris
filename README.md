@@ -1,3 +1,23 @@
+# Iris
+
+A fork of [Prism](https://github.com/damiankorcz/Prism-Theme) 3.8.0 by [Damian Korcz](https://github.com/damiankorcz), maintained for recent Obsidian versions. Requires Obsidian 1.13 or later.
+
+## Changes from Prism
+
+- Fixed toggles and the version label in the Obsidian 1.15 settings window.
+- Fixed missing borders on canvas cards with a custom color.
+- Fixed the empty space above the header on phones.
+- Added a Style Settings option to highlight the active line.
+- Obsidian's colored highlights (`==🔴text==`) follow the Mark Highlight settings.
+- Works with the Style Manager plugin as well as Style Settings.
+- Setting rows keep the spacing chosen by Obsidian and each plugin.
+
+Settings saved for Prism carry over, because Iris keeps the same Style Settings ID.
+
+---
+
+*The original Prism README follows.*
+
 ![Main Screenshot](https://raw.githubusercontent.com/damiankorcz/Prism-Theme/main/assets/screenshots/Hero%20Image.png)
 
 <div align="center">
