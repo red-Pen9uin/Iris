@@ -1502,6 +1502,12 @@ settings:
         default: 700
         format: px
     -
+        id: pt-active-line-highlight
+        title: Highlight Active Line
+        description: Highlights the line the cursor is on and its line number in the Editor.
+        type: class-toggle
+        default: false
+    -
         id: font-options
         title: Font Specific Options
         description: Options for the default Sans Serif 3 font.
