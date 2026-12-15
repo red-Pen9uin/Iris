@@ -160,8 +160,7 @@
 	margin-top: var(--size-4-2);
 }
 
-.setting-group .setting-item {
-	border-top: unset;
+.setting-group .setting-item-heading {
 	padding: var(--size-4-3) 0;
 }
 
@@ -339,10 +338,11 @@ img.community-theme-lightbox {
 	background-color: var(--background-secondary);
 }
 
-.setting-item {
+.setting-item-heading {
 	padding: var(--size-4-2) 0;
-	border-top: unset;
+}
 
+.setting-item {
 	&.setting-item-heading {
 		margin-bottom: var(--size-4-1);
 		border-bottom: 1px solid var(--window-border-color);
