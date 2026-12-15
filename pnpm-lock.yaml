@@ -8,6 +8,9 @@ devDependencies:
   cross-env:
     specifier: ^7.0.3
     version: 7.0.3
+  postcss-scss:
+    specifier: ^4.0.9
+    version: 4.0.9(postcss@8.5.6)
   sass:
     specifier: ^1.97.1
     version: 1.97.1
@@ -1073,6 +1076,15 @@ packages:
     engines: {node: '>=12.0'}
     peerDependencies:
       postcss: ^8.3.3
+    dependencies:
+      postcss: 8.5.6
+    dev: true
+
+  /postcss-scss@4.0.9(postcss@8.5.6):
+    resolution: {integrity: sha512-AjKOeiwAitL/MXxQW2DliT28EKukvvbEWx3LBmJIRN8KfBGZbRTxNYW0kSqi1COiTZ57nZ9NW06S6ux//N1c9A==}
+    engines: {node: '>=12.0'}
+    peerDependencies:
+      postcss: ^8.4.29
     dependencies:
       postcss: 8.5.6
     dev: true
