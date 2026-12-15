@@ -2605,7 +2605,6 @@ body:not(.is-frameless, .is-hidden-frameless) .workspace-split.mod-right-split >
   margin: unset;
 }
 .is-phone .workspace-tabs .view-header {
-  margin: var(--safe-area-inset-top) auto 0;
   background: unset;
   border-bottom: unset;
 }
@@ -5481,7 +5480,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   border-top: var(--window-border);
 }
 
-body:not(.pt-disable-mark-highlight-styling) mark[class] {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))) {
   --mark-highlight-base: var(--interactive-accent-base);
   --mark-highlight-tint: var(--interactive-accent-tint);
   --mark-highlight-text: var(--interactive-accent-text);
@@ -5491,89 +5490,154 @@ body:not(.pt-disable-mark-highlight-styling) mark[class] {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class] .external-link {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""])))[data-highlight]:not([class]) {
+  --mark-highlight-font-size: 1em;
+  --mark-highlight-unstyled: var(--mark-highlight-base);
+  font-weight: inherit;
+}
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))) .external-link {
   background-position-x: calc(100% - 1px);
   background-position-y: 2px;
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.red, .Red) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.red, .Red, [data-highlight=red]) {
   --mark-highlight-base: var(--color-red-base);
   --mark-highlight-tint: var(--color-red-tint);
   --mark-highlight-text: var(--color-red-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.orange, .Orange) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.orange, .Orange, [data-highlight=orange]) {
   --mark-highlight-base: var(--color-orange-base);
   --mark-highlight-tint: var(--color-orange-tint);
   --mark-highlight-text: var(--color-orange-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.yellow, .Yellow) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.yellow, .Yellow, [data-highlight=yellow]) {
   --mark-highlight-base: var(--color-yellow-base);
   --mark-highlight-tint: var(--color-yellow-tint);
   --mark-highlight-text: var(--color-yellow-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.green, .Green) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.green, .Green, [data-highlight=green]) {
   --mark-highlight-base: var(--color-green-base);
   --mark-highlight-tint: var(--color-green-tint);
   --mark-highlight-text: var(--color-green-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.mint, .Mint) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.mint, .Mint) {
   --mark-highlight-base: var(--color-mint-base);
   --mark-highlight-tint: var(--color-mint-tint);
   --mark-highlight-text: var(--color-mint-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.aqua, .Aqua, .cyan, .Cyan) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.aqua, .Aqua, .cyan, .Cyan) {
   --mark-highlight-base: var(--color-cyan-base);
   --mark-highlight-tint: var(--color-cyan-tint);
   --mark-highlight-text: var(--color-cyan-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.blue, .Blue) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.blue, .Blue, [data-highlight=blue]) {
   --mark-highlight-base: var(--color-blue-base);
   --mark-highlight-tint: var(--color-blue-tint);
   --mark-highlight-text: var(--color-blue-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.purple, .Purple) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.purple, .Purple, [data-highlight=purple]) {
   --mark-highlight-base: var(--color-purple-base);
   --mark-highlight-tint: var(--color-purple-tint);
   --mark-highlight-text: var(--color-purple-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.pink, .Pink) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.pink, .Pink) {
   --mark-highlight-base: var(--color-pink-base);
   --mark-highlight-tint: var(--color-pink-tint);
   --mark-highlight-text: var(--color-pink-text);
 }
-body:not(.pt-disable-mark-highlight-styling) mark[class]:is(.grey, .Grey) {
+body:not(.pt-disable-mark-highlight-styling) mark:is([class], [data-highlight]:where(:not([data-highlight=""]))):is(.grey, .Grey) {
   --mark-highlight-base: var(--color-grey-base);
   --mark-highlight-tint: var(--color-grey-tint);
   --mark-highlight-text: var(--color-grey-text);
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-default) {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-default) {
   padding: 0;
   font-size: 1em;
-  background-color: unset;
+  background-color: var(--mark-highlight-unstyled, unset);
   border: unset;
   opacity: 1;
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-border) {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-border) {
   padding: 0 3px;
-  font-size: var(--font-smallest);
+  font-size: var(--mark-highlight-font-size, var(--font-smallest));
   background-color: unset;
   border: var(--accent-border-width) solid var(--mark-highlight-tint);
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-filled) {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-filled) {
   padding: 0 3px;
-  font-size: var(--font-smallest);
+  font-size: var(--mark-highlight-font-size, var(--font-smallest));
   background-color: var(--mark-highlight-base);
   border: var(--accent-border-width) solid var(--mark-highlight-base);
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-borderandfilled) {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-border-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-border-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-filled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-filled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-style-borderandfilled-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-style-borderandfilled-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-borderandfilled) {
   padding: 0 3px;
-  font-size: var(--font-smallest);
+  font-size: var(--mark-highlight-font-size, var(--font-smallest));
   background-color: var(--mark-highlight-base);
   border: var(--accent-border-width) solid var(--mark-highlight-tint);
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark[class].mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark[class]).mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark[class].mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark[class].mark-text-default {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))).mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-default, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-default {
   color: var(--text-normal);
 }
-:is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark[class], body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark[class]), :is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark[class].mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark[class]).mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark[class].mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark[class].mark-text-color {
+:is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))), body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))), :is(body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-default-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-default-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""])))).mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-light.pt-highlight-text-color-lt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-color, body:not(.pt-disable-mark-highlight-styling).theme-dark.pt-highlight-text-color-dt mark:is([class], [data-highlight]:where(:not([data-highlight=""]))).mark-text-color {
+  color: var(--mark-highlight-text);
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-red,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=red] {
+  --mark-highlight-base: var(--color-red-base);
+  --mark-highlight-tint: var(--color-red-tint);
+  --mark-highlight-text: var(--color-red-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-orange,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=orange] {
+  --mark-highlight-base: var(--color-orange-base);
+  --mark-highlight-tint: var(--color-orange-tint);
+  --mark-highlight-text: var(--color-orange-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-yellow,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=yellow] {
+  --mark-highlight-base: var(--color-yellow-base);
+  --mark-highlight-tint: var(--color-yellow-tint);
+  --mark-highlight-text: var(--color-yellow-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-green,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=green] {
+  --mark-highlight-base: var(--color-green-base);
+  --mark-highlight-tint: var(--color-green-tint);
+  --mark-highlight-text: var(--color-green-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-blue,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=blue] {
+  --mark-highlight-base: var(--color-blue-base);
+  --mark-highlight-tint: var(--color-blue-tint);
+  --mark-highlight-text: var(--color-blue-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-purple,
+:where(body:not(.pt-disable-mark-highlight-styling)) .cm-s-obsidian span.cm-highlight-color-widget[data-highlight=purple] {
+  --mark-highlight-base: var(--color-purple-base);
+  --mark-highlight-tint: var(--color-purple-tint);
+  --mark-highlight-text: var(--color-purple-text);
+  --highlight-background: var(--mark-highlight-base);
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(.theme-light.pt-highlight-style-border-lt,
+.theme-light.pt-highlight-style-borderandfilled-lt,
+.theme-dark.pt-highlight-style-border-dt,
+.theme-dark.pt-highlight-style-borderandfilled-dt)) .cm-s-obsidian span[class*=cm-highlight-] {
+  border-block: var(--accent-border-width) solid var(--mark-highlight-tint);
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(.theme-light.pt-highlight-style-border-lt,
+.theme-dark.pt-highlight-style-border-dt)) .cm-s-obsidian span[class*=cm-highlight-] {
+  background-color: transparent;
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(.theme-light.pt-highlight-text-color-lt,
+.theme-dark.pt-highlight-text-color-dt)) .cm-s-obsidian span[class*=cm-highlight-] {
   color: var(--mark-highlight-text);
 }
 
@@ -6211,16 +6275,18 @@ body.enable-alternative-checkboxes li:not([data-task=x], [data-task=X], [data-ta
   height: fill-available; /* Fallback for Safari */
 }
 
-.pt-active-line-highlight .markdown-source-view.mod-cm6 .cm-active.cm-line {
-  background-color: var(--background-modifier-hover);
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  box-shadow: inset 2px 0 0 0 var(--interactive-accent);
-  transition: background-color 80ms ease-in-out;
+.pt-active-line-highlight .markdown-source-view.mod-cm6 {
+  --active-line-background: var(--background-modifier-hover);
+  --active-line-marker: var(--interactive-accent-tint);
 }
-.pt-active-line-highlight .markdown-source-view.mod-cm6 .cm-gutters .cm-activeLineGutter {
-  font-weight: 600;
-  color: var(--text-normal);
-  background-color: var(--background-modifier-hover);
+.pt-active-line-highlight .markdown-source-view.mod-cm6 .cm-line.cm-active {
+  background: linear-gradient(to right, var(--active-line-marker) 2px, var(--active-line-background) 2px);
+  border-start-end-radius: var(--radius-s);
+  border-end-end-radius: var(--radius-s);
+}
+.pt-active-line-highlight .markdown-source-view.mod-cm6 .cm-lineNumbers .cm-activeLineGutter {
+  color: var(--interactive-accent-text);
+  background: var(--active-line-background);
   border-radius: var(--radius-s);
 }
 
