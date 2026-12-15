@@ -1,10 +1,12 @@
 /*
-    Prism Theme for Obsidian.md (Version: 3.8.0)
-    > A Comprehensive, Highly-Customisable and Elegant Light/Dark Theme for Obsidian.md
+    Iris Theme for Obsidian.md (Version: 0.9.0)
+    > A fork of Prism 3.8.0 by Damian Korcz, maintained for recent Obsidian versions.
 
-    Source: https://github.com/damiankorcz/Obsidian-Prism
+    Source: https://github.com/red-Pen9uin/Prism-Theme
+
+    Original theme (Prism): https://github.com/damiankorcz/Obsidian-Prism
     Documentation: https://github.com/damiankorcz/Prism-Theme/wiki
-    Support the development: https://www.buymeacoffee.com/DamianKorcz
+    Support the original author: https://www.buymeacoffee.com/DamianKorcz
     Forum Thread: https://forum.obsidian.md/t/theme-prism/36493
 
     Licences
@@ -19,6 +21,7 @@
     See https://github.com/damiankorcz/Obsidian-Prism/blob/main/LICENSE for more information.
 
     Copyright (c) 2021-2026 Damian Korcz <https://github.com/damiankorcz>
+    Copyright (c) 2026 red-Pen9uin <https://github.com/red-Pen9uin>
 */
 .theme-light,
 .theme-light.pt-color-scheme-custom-lt,
@@ -2060,7 +2063,7 @@ body.is-mobile .pull-down-action {
   font-size: 14px;
   font-weight: 600;
   color: var(--interactive-accent-text);
-  content: "Prism 3.8.0";
+  content: "Iris 0.9.0";
   border: 1px solid var(--window-border-color);
   border-radius: var(--radius-s);
 }
@@ -7851,21 +7854,21 @@ body.theme-dark {
 }
 
 /* @settings
-name: Prism Theme
+name: Iris Theme
 id: obsidian-prism-theme
 collapsed: false
 settings:
     -
         id: appearance
         title: Appearance
-        description: Options which change how Prism styles Obsidian.
+        description: Options which change how Iris styles Obsidian.
         type: heading
         level: 1
         collapsed: true
     -
         id: accent-color-schemes-and-style
         title: Accent, Color Schemes and Style
-        description: Main visual options for Prism.
+        description: Main visual options for Iris.
         type: heading
         level: 2
         collapsed: true
@@ -11868,7 +11871,7 @@ settings:
     -
         id: theme-info
         title: Theme Info
-        description: Additional help and information regarding Prism.
+        description: Iris is a fork of Prism by Damian Korcz. The Prism Wiki also applies to Iris.
         type: heading
         level: 1
         collapsed: false
@@ -11876,11 +11879,11 @@ settings:
         id: theme-info-buttons
         type: info-text
         markdown: true
-        description: '<div class="styleSettingsButton prism-wiki"><a href="https://github.com/damiankorcz/Prism-Theme/wiki"><span class="styleSettingsButtonEmoji">🏛️</span>Prism Wiki</a></div><div class="styleSettingsButton prism-releases"><a href="https://github.com/damiankorcz/Prism-Theme/releases"><span class="styleSettingsButtonEmoji">📦</span>Prism Releases & Changelog</a></div>'
+        description: '<div class="styleSettingsButton prism-wiki"><a href="https://github.com/damiankorcz/Prism-Theme/wiki"><span class="styleSettingsButtonEmoji">🏛️</span>Prism Wiki</a></div><div class="styleSettingsButton prism-releases"><a href="https://github.com/red-Pen9uin/Prism-Theme"><span class="styleSettingsButtonEmoji">📦</span>Iris on GitHub</a></div>'
     -
         id: support
-        title: Support the Development of Prism
-        description: If you are enjoying the theme, here are some ways to support its development.
+        title: Support the Original Author
+        description: Iris is built on Prism. If you are enjoying it, here are some ways to support the author of Prism.
         type: heading
         level: 1
         collapsed: false
@@ -11888,7 +11891,7 @@ settings:
         id: support-buttons
         type: info-text
         markdown: true
-        description: '<div class="styleSettingsButton prism-star"><a href="https://github.com/damiankorcz/Prism-Theme"><span class="styleSettingsButtonEmoji">🌠</span>Star the project on GitHub</a></div><div class="styleSettingsButton prism-issue"><a href="https://github.com/damiankorcz/Prism-Theme/issues"><span class="styleSettingsButtonEmoji">⚠️</span>Submit an Issue</a></div><div class="styleSettingsButton prism-coffee"><a href="https://www.buymeacoffee.com/DamianKorcz"><span class="styleSettingsButtonEmoji">☕</span> Buy me a coffee!</a></div>'
+        description: '<div class="styleSettingsButton prism-star"><a href="https://github.com/damiankorcz/Prism-Theme"><span class="styleSettingsButtonEmoji">🌠</span>Star Prism on GitHub</a></div><div class="styleSettingsButton prism-coffee"><a href="https://www.buymeacoffee.com/DamianKorcz"><span class="styleSettingsButtonEmoji">☕</span> Buy me a coffee!</a></div>'
     -
         id: prism-theme
         title: Prism Theme Class
