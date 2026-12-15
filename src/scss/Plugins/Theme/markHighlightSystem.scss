@@ -1,6 +1,10 @@
 // [Plugins - Theme] Mark Highlight System
+// Matches <mark class="red"> and Obsidian's own ==🔴text== (1.14+). Uncolored ==text== has an empty data-highlight.
+$mark: 'mark:is([class], [data-highlight]:where(:not([data-highlight=""])))';
+$native-colors: "red", "orange", "yellow", "green", "blue", "purple";
+
 body:not(.pt-disable-mark-highlight-styling) {
-	mark[class] {
+	#{$mark} {
 		--mark-highlight-base: var(--interactive-accent-base);
 		--mark-highlight-tint: var(--interactive-accent-tint);
 		--mark-highlight-text: var(--interactive-accent-text);
@@ -11,30 +15,38 @@ body:not(.pt-disable-mark-highlight-styling) {
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 
+		// Obsidian's highlights often cover whole sentences, so keep the size and weight of the text.
+		&[data-highlight]:not([class]) {
+			--mark-highlight-font-size: 1em;
+			--mark-highlight-unstyled: var(--mark-highlight-base);
+
+			font-weight: inherit;
+		}
+
 		.external-link {
 			background-position-x: calc(100% - 1px);
 			background-position-y: 2px;
 		}
 
-		&:is(.red, .Red) {
+		&:is(.red, .Red, [data-highlight="red"]) {
 			--mark-highlight-base: var(--color-red-base);
 			--mark-highlight-tint: var(--color-red-tint);
 			--mark-highlight-text: var(--color-red-text);
 		}
 
-		&:is(.orange, .Orange) {
+		&:is(.orange, .Orange, [data-highlight="orange"]) {
 			--mark-highlight-base: var(--color-orange-base);
 			--mark-highlight-tint: var(--color-orange-tint);
 			--mark-highlight-text: var(--color-orange-text);
 		}
 
-		&:is(.yellow, .Yellow) {
+		&:is(.yellow, .Yellow, [data-highlight="yellow"]) {
 			--mark-highlight-base: var(--color-yellow-base);
 			--mark-highlight-tint: var(--color-yellow-tint);
 			--mark-highlight-text: var(--color-yellow-text);
 		}
 
-		&:is(.green, .Green) {
+		&:is(.green, .Green, [data-highlight="green"]) {
 			--mark-highlight-base: var(--color-green-base);
 			--mark-highlight-tint: var(--color-green-tint);
 			--mark-highlight-text: var(--color-green-text);
@@ -52,13 +64,13 @@ body:not(.pt-disable-mark-highlight-styling) {
 			--mark-highlight-text: var(--color-cyan-text);
 		}
 
-		&:is(.blue, .Blue) {
+		&:is(.blue, .Blue, [data-highlight="blue"]) {
 			--mark-highlight-base: var(--color-blue-base);
 			--mark-highlight-tint: var(--color-blue-tint);
 			--mark-highlight-text: var(--color-blue-text);
 		}
 
-		&:is(.purple, .Purple) {
+		&:is(.purple, .Purple, [data-highlight="purple"]) {
 			--mark-highlight-base: var(--color-purple-base);
 			--mark-highlight-tint: var(--color-purple-tint);
 			--mark-highlight-text: var(--color-purple-text);
@@ -78,97 +90,135 @@ body:not(.pt-disable-mark-highlight-styling) {
 	}
 
 	:is(
-			&.theme-dark.pt-highlight-style-default-dt mark[class],
-			&.theme-light.pt-highlight-style-default-lt mark[class]
+			&.theme-dark.pt-highlight-style-default-dt #{$mark},
+			&.theme-light.pt-highlight-style-default-lt #{$mark}
 		),
 	:is(
-			&.theme-dark.pt-highlight-style-default-dt mark[class].mark-default,
-			&.theme-light.pt-highlight-style-default-lt mark[class].mark-default,
-			&.theme-dark.pt-highlight-style-border-dt mark[class].mark-default,
-			&.theme-light.pt-highlight-style-border-lt mark[class].mark-default,
-			&.theme-dark.pt-highlight-style-filled-dt mark[class].mark-default,
-			&.theme-light.pt-highlight-style-filled-lt mark[class].mark-default,
-			&.theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-default,
-			&.theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-default
+			&.theme-dark.pt-highlight-style-default-dt #{$mark}.mark-default,
+			&.theme-light.pt-highlight-style-default-lt #{$mark}.mark-default,
+			&.theme-dark.pt-highlight-style-border-dt #{$mark}.mark-default,
+			&.theme-light.pt-highlight-style-border-lt #{$mark}.mark-default,
+			&.theme-dark.pt-highlight-style-filled-dt #{$mark}.mark-default,
+			&.theme-light.pt-highlight-style-filled-lt #{$mark}.mark-default,
+			&.theme-dark.pt-highlight-style-borderandfilled-dt #{$mark}.mark-default,
+			&.theme-light.pt-highlight-style-borderandfilled-lt #{$mark}.mark-default
 		) {
 		padding: 0;
 		font-size: 1em;
-		background-color: unset;
+		background-color: var(--mark-highlight-unstyled, unset);
 		border: unset;
 		opacity: 1;
 	}
 
-	:is(&.theme-dark.pt-highlight-style-border-dt mark[class], &.theme-light.pt-highlight-style-border-lt mark[class]),
+	:is(&.theme-dark.pt-highlight-style-border-dt #{$mark}, &.theme-light.pt-highlight-style-border-lt #{$mark}),
 	:is(
-			&.theme-dark.pt-highlight-style-default-dt mark[class].mark-border,
-			&.theme-light.pt-highlight-style-default-lt mark[class].mark-border,
-			&.theme-dark.pt-highlight-style-border-dt mark[class].mark-border,
-			&.theme-light.pt-highlight-style-border-lt mark[class].mark-border,
-			&.theme-dark.pt-highlight-style-filled-dt mark[class].mark-border,
-			&.theme-light.pt-highlight-style-filled-lt mark[class].mark-border,
-			&.theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-border,
-			&.theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-border
+			&.theme-dark.pt-highlight-style-default-dt #{$mark}.mark-border,
+			&.theme-light.pt-highlight-style-default-lt #{$mark}.mark-border,
+			&.theme-dark.pt-highlight-style-border-dt #{$mark}.mark-border,
+			&.theme-light.pt-highlight-style-border-lt #{$mark}.mark-border,
+			&.theme-dark.pt-highlight-style-filled-dt #{$mark}.mark-border,
+			&.theme-light.pt-highlight-style-filled-lt #{$mark}.mark-border,
+			&.theme-dark.pt-highlight-style-borderandfilled-dt #{$mark}.mark-border,
+			&.theme-light.pt-highlight-style-borderandfilled-lt #{$mark}.mark-border
 		) {
 		padding: 0 3px;
-		font-size: var(--font-smallest);
+		font-size: var(--mark-highlight-font-size, var(--font-smallest));
 		background-color: unset;
 		border: var(--accent-border-width) solid var(--mark-highlight-tint);
 	}
 
-	:is(&.theme-dark.pt-highlight-style-filled-dt mark[class], &.theme-light.pt-highlight-style-filled-lt mark[class]),
+	:is(&.theme-dark.pt-highlight-style-filled-dt #{$mark}, &.theme-light.pt-highlight-style-filled-lt #{$mark}),
 	:is(
-			&.theme-dark.pt-highlight-style-default-dt mark[class].mark-filled,
-			&.theme-light.pt-highlight-style-default-lt mark[class].mark-filled,
-			&.theme-dark.pt-highlight-style-border-dt mark[class].mark-filled,
-			&.theme-light.pt-highlight-style-border-lt mark[class].mark-filled,
-			&.theme-dark.pt-highlight-style-filled-dt mark[class].mark-filled,
-			&.theme-light.pt-highlight-style-filled-lt mark[class].mark-filled,
-			&.theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-filled,
-			&.theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-filled
+			&.theme-dark.pt-highlight-style-default-dt #{$mark}.mark-filled,
+			&.theme-light.pt-highlight-style-default-lt #{$mark}.mark-filled,
+			&.theme-dark.pt-highlight-style-border-dt #{$mark}.mark-filled,
+			&.theme-light.pt-highlight-style-border-lt #{$mark}.mark-filled,
+			&.theme-dark.pt-highlight-style-filled-dt #{$mark}.mark-filled,
+			&.theme-light.pt-highlight-style-filled-lt #{$mark}.mark-filled,
+			&.theme-dark.pt-highlight-style-borderandfilled-dt #{$mark}.mark-filled,
+			&.theme-light.pt-highlight-style-borderandfilled-lt #{$mark}.mark-filled
 		) {
 		padding: 0 3px;
-		font-size: var(--font-smallest);
+		font-size: var(--mark-highlight-font-size, var(--font-smallest));
 		background-color: var(--mark-highlight-base);
 		border: var(--accent-border-width) solid var(--mark-highlight-base);
 	}
 
 	:is(
-			&.theme-dark.pt-highlight-style-borderandfilled-dt mark[class],
-			&.theme-light.pt-highlight-style-borderandfilled-lt mark[class]
+			&.theme-dark.pt-highlight-style-borderandfilled-dt #{$mark},
+			&.theme-light.pt-highlight-style-borderandfilled-lt #{$mark}
 		),
 	:is(
-			&.theme-dark.pt-highlight-style-default-dt mark[class].mark-borderandfilled,
-			&.theme-light.pt-highlight-style-default-lt mark[class].mark-borderandfilled,
-			&.theme-dark.pt-highlight-style-border-dt mark[class].mark-borderandfilled,
-			&.theme-light.pt-highlight-style-border-lt mark[class].mark-borderandfilled,
-			&.theme-dark.pt-highlight-style-filled-dt mark[class].mark-borderandfilled,
-			&.theme-light.pt-highlight-style-filled-lt mark[class].mark-borderandfilled,
-			&.theme-dark.pt-highlight-style-borderandfilled-dt mark[class].mark-borderandfilled,
-			&.theme-light.pt-highlight-style-borderandfilled-lt mark[class].mark-borderandfilled
+			&.theme-dark.pt-highlight-style-default-dt #{$mark}.mark-borderandfilled,
+			&.theme-light.pt-highlight-style-default-lt #{$mark}.mark-borderandfilled,
+			&.theme-dark.pt-highlight-style-border-dt #{$mark}.mark-borderandfilled,
+			&.theme-light.pt-highlight-style-border-lt #{$mark}.mark-borderandfilled,
+			&.theme-dark.pt-highlight-style-filled-dt #{$mark}.mark-borderandfilled,
+			&.theme-light.pt-highlight-style-filled-lt #{$mark}.mark-borderandfilled,
+			&.theme-dark.pt-highlight-style-borderandfilled-dt #{$mark}.mark-borderandfilled,
+			&.theme-light.pt-highlight-style-borderandfilled-lt #{$mark}.mark-borderandfilled
 		) {
 		padding: 0 3px;
-		font-size: var(--font-smallest);
+		font-size: var(--mark-highlight-font-size, var(--font-smallest));
 		background-color: var(--mark-highlight-base);
 		border: var(--accent-border-width) solid var(--mark-highlight-tint);
 	}
 
-	:is(&.theme-light.pt-highlight-text-default-lt mark[class], &.theme-dark.pt-highlight-text-default-dt mark[class]),
+	:is(&.theme-light.pt-highlight-text-default-lt #{$mark}, &.theme-dark.pt-highlight-text-default-dt #{$mark}),
 	:is(
-			&.theme-light.pt-highlight-text-default-lt mark[class].mark-text-default,
-			&.theme-dark.pt-highlight-text-default-dt mark[class]
+			&.theme-light.pt-highlight-text-default-lt #{$mark}.mark-text-default,
+			&.theme-dark.pt-highlight-text-default-dt #{$mark}
 		).mark-text-default,
-	&.theme-light.pt-highlight-text-color-lt mark[class].mark-text-default,
-	&.theme-dark.pt-highlight-text-color-dt mark[class].mark-text-default {
+	&.theme-light.pt-highlight-text-color-lt #{$mark}.mark-text-default,
+	&.theme-dark.pt-highlight-text-color-dt #{$mark}.mark-text-default {
 		color: var(--text-normal);
 	}
 
-	:is(&.theme-light.pt-highlight-text-color-lt mark[class], &.theme-dark.pt-highlight-text-color-dt mark[class]),
+	:is(&.theme-light.pt-highlight-text-color-lt #{$mark}, &.theme-dark.pt-highlight-text-color-dt #{$mark}),
 	:is(
-			&.theme-light.pt-highlight-text-default-lt mark[class].mark-text-color,
-			&.theme-dark.pt-highlight-text-default-dt mark[class]
+			&.theme-light.pt-highlight-text-default-lt #{$mark}.mark-text-color,
+			&.theme-dark.pt-highlight-text-default-dt #{$mark}
 		).mark-text-color,
-	&.theme-light.pt-highlight-text-color-lt mark[class].mark-text-color,
-	&.theme-dark.pt-highlight-text-color-dt mark[class].mark-text-color {
+	&.theme-light.pt-highlight-text-color-lt #{$mark}.mark-text-color,
+	&.theme-dark.pt-highlight-text-color-dt #{$mark}.mark-text-color {
 		color: var(--mark-highlight-text);
 	}
+}
+
+// Obsidian's highlights while editing. A highlight is split into several spans here, so only the top and bottom get a border.
+$editor-mark: '.cm-s-obsidian span[class*="cm-highlight-"]';
+
+:where(body:not(.pt-disable-mark-highlight-styling)) {
+	@each $color in $native-colors {
+		.cm-s-obsidian span.cm-highlight-#{$color},
+		.cm-s-obsidian span.cm-highlight-color-widget[data-highlight="#{$color}"] {
+			--mark-highlight-base: var(--color-#{$color}-base);
+			--mark-highlight-tint: var(--color-#{$color}-tint);
+			--mark-highlight-text: var(--color-#{$color}-text);
+			--highlight-background: var(--mark-highlight-base);
+		}
+	}
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(
+		.theme-light.pt-highlight-style-border-lt,
+		.theme-light.pt-highlight-style-borderandfilled-lt,
+		.theme-dark.pt-highlight-style-border-dt,
+		.theme-dark.pt-highlight-style-borderandfilled-dt
+	)) #{$editor-mark} {
+	border-block: var(--accent-border-width) solid var(--mark-highlight-tint);
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(
+		.theme-light.pt-highlight-style-border-lt,
+		.theme-dark.pt-highlight-style-border-dt
+	)) #{$editor-mark} {
+	background-color: transparent;
+}
+
+:where(body:not(.pt-disable-mark-highlight-styling):is(
+		.theme-light.pt-highlight-text-color-lt,
+		.theme-dark.pt-highlight-text-color-dt
+	)) #{$editor-mark} {
+	color: var(--mark-highlight-text);
 }
