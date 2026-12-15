@@ -749,6 +749,9 @@ body.theme-light {
   --graph-tag-color-lt: var(--color-blue-tint);
   --graph-attachment-color-lt: var(--color-yellow-tint);
   --graph-unresolved-color-lt: var(--color-red-tint);
+  --graph-highlight-color-lt: var(--interactive-accent-tint);
+  --graph-highlight-line-color-lt: var(--interactive-accent-tint);
+  --graph-highlight-line-opacity-lt: 0.6;
   --h1-text-color-lt: var(--text-normal);
   --h2-text-color-lt: var(--text-normal);
   --h3-text-color-lt: var(--text-normal);
@@ -936,6 +939,9 @@ body.theme-dark {
   --graph-tag-color-dt: var(--color-blue-text);
   --graph-attachment-color-dt: var(--color-yellow-text);
   --graph-unresolved-color-dt: var(--color-red-text);
+  --graph-highlight-color-dt: var(--interactive-accent-text);
+  --graph-highlight-line-color-dt: var(--interactive-accent-text);
+  --graph-highlight-line-opacity-dt: 0.6;
   --h1-text-color-dt: var(--text-normal);
   --h2-text-color-dt: var(--text-normal);
   --h3-text-color-dt: var(--text-normal);
@@ -7954,7 +7960,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#FDDDD8'
     -
         id: color-accent-tint-lt
         title: Custom Accent Tint Color
@@ -7962,7 +7968,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#F5A499'
     -
         id: color-accent-text-lt
         title: Custom Accent Text Color
@@ -7970,7 +7976,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#D83A31'
     -
         id: accent-colors-styles-dt
         title: Dark Theme
@@ -8126,7 +8132,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#4B1816'
     -
         id: color-accent-tint-dt
         title: Custom Accent Tint Color
@@ -8134,7 +8140,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#AF423C'
     -
         id: color-accent-text-dt
         title: Custom Accent Text Color
@@ -8142,7 +8148,7 @@ settings:
         type: variable-color
         format: hsl-values
         opacity: false
-        default: '#FF0000'
+        default: '#EE928C'
     -
         id: graph-view-colors
         title: Graph Color Customisation
@@ -10352,11 +10358,11 @@ settings:
         description: "Used for: ~~Strikethrough Text~~ or ~~Strikethrough Text~~."
         type: variable-select
         allowEmpty: false
-        default: var(--color-grey-text)
+        default: var(--text-muted)
         options:
             -
                 label: Default
-                value: var(--color-grey-text)
+                value: var(--text-muted)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10406,11 +10412,11 @@ settings:
         title: Strikethrough Line Color Preset
         type: variable-select
         allowEmpty: false
-        default: var(--color-grey-text)
+        default: var(--text-muted)
         options:
             -
                 label: Default
-                value: var(--color-grey-text)
+                value: var(--text-muted)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10461,11 +10467,11 @@ settings:
         description: "Used for: <u>Underline Text</u>."
         type: variable-select
         allowEmpty: false
-        default: var(--text-muted)
+        default: var(--text-normal)
         options:
             -
                 label: Default
-                value: var(--text-muted)
+                value: var(--text-normal)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10515,11 +10521,11 @@ settings:
         title: Underline Line Color Preset
         type: variable-select
         allowEmpty: false
-        default: var(--text-muted)
+        default: var(--text-normal)
         options:
             -
                 label: Default
-                value: var(--text-muted)
+                value: var(--text-normal)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10845,11 +10851,11 @@ settings:
         description: "Used for: ~~Strikethrough Text~~ or ~~Strikethrough Text~~."
         type: variable-select
         allowEmpty: false
-        default: var(--color-grey-text)
+        default: var(--text-muted)
         options:
             -
                 label: Default
-                value: var(--color-grey-text)
+                value: var(--text-muted)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10899,11 +10905,11 @@ settings:
         title: Strikethrough Line Color Preset
         type: variable-select
         allowEmpty: false
-        default: var(--color-grey-text)
+        default: var(--text-muted)
         options:
             -
                 label: Default
-                value: var(--color-grey-text)
+                value: var(--text-muted)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -10954,11 +10960,11 @@ settings:
         description: "Used for: <u>Underline Text</u>."
         type: variable-select
         allowEmpty: false
-        default: var(--text-muted)
+        default: var(--text-normal)
         options:
             -
                 label: Default
-                value: var(--text-muted)
+                value: var(--text-normal)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -11008,11 +11014,11 @@ settings:
         title: Underline Line Color Preset
         type: variable-select
         allowEmpty: false
-        default: var(--text-muted)
+        default: var(--text-normal)
         options:
             -
                 label: Default
-                value: var(--text-muted)
+                value: var(--text-normal)
             -
                 label: Accent Color
                 value: var(--interactive-accent-text)
@@ -11542,6 +11548,7 @@ settings:
         description: Choose between Default and Custom colors for the Light Theme Status Bar.
         default: pt-status-bar-default-lt
         type: class-select
+        allowEmpty: false
         options:
             -
                 label: Default
@@ -11563,6 +11570,7 @@ settings:
         description: Choose the color used for the Light Theme Status Bar Text/Icons.
         default: pt-status-bar-text-dark-lt
         type: class-select
+        allowEmpty: false
         options:
             -
                 label: Light
@@ -11586,6 +11594,7 @@ settings:
         default: pt-status-bar-default-dt
         level: 2
         type: class-select
+        allowEmpty: false
         options:
             -
                 label: Default
@@ -11607,6 +11616,7 @@ settings:
         description: Choose the color used for the Dark Theme Status Bar Text/Icons.
         default: pt-status-bar-text-light-dt
         type: class-select
+        allowEmpty: false
         options:
             -
                 label: Light
@@ -11632,6 +11642,7 @@ settings:
         default: 12
         min: 5
         max: 20
+        step: 1
         format: px
     -
         id: plugins
@@ -11762,7 +11773,6 @@ settings:
         description: This option removes the Prism Mark Highlight Styling (reverts to default look). This will be handy for those that already use a different <mark> tag based highlighting system. 
         default: false
         type: class-toggle
-    -
     -
         id: alternative-checkboxes-settings
         title: Prism Alternative Checkboxes
