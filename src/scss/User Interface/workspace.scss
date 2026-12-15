@@ -74,7 +74,6 @@ body:not(.css-settings-manager) .workspace-split.mod-left-split::before {
 	margin: unset;
 
 	.is-phone & {
-		margin: var(--safe-area-inset-top) auto 0;
 		background: unset;
 		border-bottom: unset;
 	}
