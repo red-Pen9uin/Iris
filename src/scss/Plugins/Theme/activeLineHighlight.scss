@@ -1,16 +1,17 @@
-// [Theme Plugin] Active Line Highlight (adapted from AnuPpuccin by AnubisNekhet)
+// [Theme Plugin] Active Line Highlight
 .pt-active-line-highlight .markdown-source-view.mod-cm6 {
-	.cm-active.cm-line {
-		background-color: var(--background-modifier-hover);
-		border-radius: 0 var(--radius-s) var(--radius-s) 0;
-		box-shadow: inset 2px 0 0 0 var(--interactive-accent);
-		transition: background-color 80ms ease-in-out;
+	--active-line-background: var(--background-modifier-hover);
+	--active-line-marker: var(--interactive-accent-tint);
+
+	.cm-line.cm-active {
+		background: linear-gradient(to right, var(--active-line-marker) 2px, var(--active-line-background) 2px);
+		border-start-end-radius: var(--radius-s);
+		border-end-end-radius: var(--radius-s);
 	}
 
-	.cm-gutters .cm-activeLineGutter {
-		font-weight: 600;
-		color: var(--text-normal);
-		background-color: var(--background-modifier-hover);
+	.cm-lineNumbers .cm-activeLineGutter {
+		color: var(--interactive-accent-text);
+		background: var(--active-line-background);
 		border-radius: var(--radius-s);
 	}
 }
